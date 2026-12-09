@@ -1,0 +1,12 @@
+[sqlfluff]
+dialect = postgres
+max_line_length = 100
+# AL03: em INSERT ... SELECT o nome da coluna de destino já vem do INSERT.
+exclude_rules = AL03
+# Os scripts usam palavras-chave em maiúsculas e nomes em minúsculas.
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = upper
