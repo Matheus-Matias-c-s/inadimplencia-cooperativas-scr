@@ -1,0 +1,5 @@
+# Normaliza fim de linha: tudo LF no repositório (evita diffs falsos entre Windows e Linux/CI)
+* text=auto eol=lf
+*.pbix binary
+*.png binary
+*.zip binary
