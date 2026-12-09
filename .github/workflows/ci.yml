@@ -1,0 +1,58 @@
+# Integração contínua: a cada push e pull request, sobe um PostgreSQL limpo,
+# cria o data warehouse, carrega a amostra de data/sample/ e roda os testes
+# de qualidade e o lint do SQL. Se algo quebrar, o PR fica vermelho.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: scr_dw
+          POSTGRES_USER: scr
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U scr -d scr_dw"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_DB: scr_dw
+      POSTGRES_USER: scr
+      POSTGRES_PASSWORD: ci
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instala dependências
+        run: pip install -r requirements.txt
+
+      - name: Lint do SQL (sqlfluff)
+        run: sqlfluff lint sql
+
+      - name: Cria o data warehouse
+        run: python -m src.criar_banco
+
+      - name: Carrega a amostra
+        run: python -m src.ingestao --amostra
+
+      - name: Testes
+        run: python -m pytest -v tests
