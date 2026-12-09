@@ -1,0 +1,46 @@
+Sort  (cost=2400.43..2402.65 rows=888 width=128) (actual time=33.308..33.412 rows=2484.00 loops=1)
+  Sort Key: t.data_base, u.uf, s.grupo_comparacao
+  Sort Method: quicksort  Memory: 233kB
+  Buffers: shared hit=1091
+  ->  WindowAgg  (cost=2319.23..2356.94 rows=888 width=128) (actual time=28.866..31.713 rows=2484.00 loops=1)
+        Window: w AS (PARTITION BY r.sk_uf, s.grupo_comparacao ORDER BY r.sk_tempo)
+        Storage: Memory  Maximum Storage: 18kB
+        Buffers: shared hit=1091
+        ->  Sort  (cost=2319.20..2321.42 rows=888 width=128) (actual time=28.852..28.956 rows=2484.00 loops=1)
+              Sort Key: r.sk_uf, s.grupo_comparacao, r.sk_tempo
+              Sort Method: quicksort  Memory: 258kB
+              Buffers: shared hit=1091
+              ->  Hash Join  (cost=2248.82..2275.71 rows=888 width=128) (actual time=25.442..27.391 rows=2484.00 loops=1)
+                    Hash Cond: (r.sk_uf = u.sk_uf)
+                    Buffers: shared hit=1091
+                    ->  Hash Join  (cost=2227.57..2252.11 rows=888 width=116) (actual time=25.420..27.007 rows=2484.00 loops=1)
+                          Hash Cond: (r.sk_tempo = t.sk_tempo)
+                          Buffers: shared hit=1090
+                          ->  HashAggregate  (cost=2192.82..2206.14 rows=888 width=112) (actual time=25.404..26.608 rows=2484.00 loops=1)
+                                Group Key: r.sk_tempo, r.sk_uf, s.grupo_comparacao
+                                Batches: 1  Memory Usage: 2129kB
+                                Buffers: shared hit=1089
+                                ->  Hash Join  (cost=16.06..2181.72 rows=888 width=64) (actual time=0.013..14.297 rows=42242.00 loops=1)
+                                      Hash Cond: (r.sk_segmento = s.sk_segmento)
+                                      Buffers: shared hit=1089
+                                      ->  Seq Scan on mv_carteira_resumo r  (cost=0.00..1940.02 rows=85202 width=24) (actual time=0.003..3.854 rows=85202.00 loops=1)
+                                            Buffers: shared hit=1088
+                                      ->  Hash  (cost=16.00..16.00 rows=5 width=44) (actual time=0.005..0.006 rows=2.00 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on dim_segmento s  (cost=0.00..16.00 rows=5 width=44) (actual time=0.003..0.004 rows=2.00 loops=1)
+                                                  Filter: ((grupo_comparacao)::text = ANY ('{Cooperativa,Banco}'::text[]))
+                                                  Rows Removed by Filter: 6
+                                                  Buffers: shared hit=1
+                          ->  Hash  (cost=21.00..21.00 rows=1100 width=8) (actual time=0.011..0.012 rows=46.00 loops=1)
+                                Buckets: 2048  Batches: 1  Memory Usage: 18kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on dim_tempo t  (cost=0.00..21.00 rows=1100 width=8) (actual time=0.003..0.006 rows=46.00 loops=1)
+                                      Buffers: shared hit=1
+                    ->  Hash  (cost=15.00..15.00 rows=500 width=14) (actual time=0.017..0.017 rows=27.00 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on dim_uf u  (cost=0.00..15.00 rows=500 width=14) (actual time=0.010..0.012 rows=27.00 loops=1)
+                                Buffers: shared hit=1
+Planning Time: 0.236 ms
+Execution Time: 33.637 ms
