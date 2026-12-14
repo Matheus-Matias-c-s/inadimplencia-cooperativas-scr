@@ -24,7 +24,7 @@ Para uma cooperativa, o número que vai ao conselho não deve ser só "estamos a
 - **Carga automatizada e incremental** em Python: baixa os arquivos do BCB, carrega com `COPY`, transforma em SQL, confere que nenhuma linha se perdeu e registra cada mês. Rodar de novo só carrega o que é novo.
 - **Otimização:** a consulta de série histórica do painel caiu de **2,3 s para 34 ms (69×)** com uma tabela agregada. Um índice de cobertura não ajudou, porque a consulta lê 75% da tabela, e isso está documentado com os planos de execução ([sql/analises/otimizacao](sql/analises/otimizacao/)).
 - **Qualidade de dados:** 12 testes automáticos rodam no CI a cada push. Eles encontraram uma linha inconsistente publicada pelo próprio BCB, em dez/2024; a decisão tomada está em [docs/qualidade-dos-dados.md](docs/qualidade-dos-dados.md).
-- **Painel Power BI** com 3 páginas (visão geral, estados e produtos com o efeito mix), ligado à tabela agregada. Há um [PDF](dashboard/painel_inadimplencia.pdf) para ver sem instalar nada e um [guia de construção](dashboard/README.md).
+- **Painel Power BI** com 3 páginas (visão geral, estados e produtos com o efeito mix), ligado à tabela agregada. Há um [PDF](dashboard/painel_inadimplencia.pdf) para ver sem instalar nada e as [medidas DAX](dashboard/README.md).
 - **14 consultas de negócio** comentadas, uma pergunta por arquivo ([sql/analises](sql/analises/)), com CTEs e funções de janela (`LAG`, médias móveis, `NTILE`, Pareto).
 
 ## Stack
@@ -50,7 +50,7 @@ sql/transform/  staging → dimensões e fato
 sql/analises/   14 consultas de negócio e otimizacao/
 src/         ingestão, criação do banco e medição da otimização
 tests/       testes de qualidade de dados
-dashboard/   painel Power BI (.pbix, PDF e guia de construção)
+dashboard/   painel Power BI (.pbix, PDF, modelo e medidas DAX)
 ```
 
 ## Limitações e próximos passos
