@@ -5,7 +5,7 @@
 ![Painel principal](docs/img/painel-principal.png)
 
 ## O problema
-A diretoria de crédito de uma cooperativa precisa saber se a carteira está se deteriorando mais rápido que a do mercado, em quais estados e produtos, e se a diferença para os bancos é de qualidade de crédito ou só de composição da carteira. A resposta orienta onde apertar a concessão, onde reforçar a cobrança e como explicar o número ao conselho.
+A diretoria de crédito de uma cooperativa precisa saber se a carteira está se deteriorando mais rápido que a do mercado, em quais estados e produtos, e se a diferença para os bancos é de qualidade de crédito ou só de composição da carteira. Com isso, ela decide onde conceder menos crédito, onde cobrar mais e o que dizer ao conselho.
 
 ## Principais resultados
 Dados do Banco Central (SCR.data), de jan/2023 a out/2026, 14,3 milhões de registros.
