@@ -3,6 +3,4 @@
 *.pbix binary
 *.png binary
 *.zip binary
-
-# Conta os arquivos .sql na barra de linguagens do GitHub (por padrão SQL é tratado como "dados")
 *.sql linguist-detectable=true
