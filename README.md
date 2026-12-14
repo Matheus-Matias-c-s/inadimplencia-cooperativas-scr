@@ -59,4 +59,4 @@ dashboard/   painel Power BI (.pbix, PDF e guia de construção)
 - Próximos passos: decompor a variação mês a mês em efeito taxa e efeito mix; trazer a taxa Selic e o desemprego (APIs do BCB e do IBGE) para relacionar a piora com o ciclo econômico.
 
 ## Autor
-Matheus Matias · [LinkedIn](link) · e-mail
+Matheus Matias · [LinkedIn](https://www.linkedin.com/in/matheus-matias-40935a274/) · [matheus.matias8424@gmail.com](mailto:matheus.matias8424@gmail.com)
