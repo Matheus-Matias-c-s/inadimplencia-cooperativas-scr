@@ -114,6 +114,14 @@ VAR Tabela =
     )
 RETURN
     DIVIDE ( SUMX ( Tabela, [@InadBanco] ), SUMX ( Tabela, [@AtivaBanco] ) )
+
+-- Peso de cada modalidade na carteira do grupo (para o gráfico 100% empilhado
+-- mostrar rótulos em %, já que com Carteira Ativa ele mostra valores em R$).
+Peso na carteira % =
+DIVIDE (
+    [Carteira Ativa],
+    CALCULATE ( [Carteira Ativa], ALLSELECTED ( carteira_resumo[modalidade] ) )
+)
 ```
 
 Formate as medidas `%` como **Porcentagem, 2 casas decimais**, e as de p.p. como **Número decimal, 2 casas**.
@@ -137,7 +145,7 @@ Sempre deixe filtros fixos no topo de cada página: **Mês** (`dim_tempo[ano_mes
 **Página 3 · Produtos e efeito mix**
 
 - Barras agrupadas: `carteira_resumo[modalidade]` × Inadimplência Cooperativas % e Inadimplência Bancos %.
-- Barras 100% empilhadas: peso de cada modalidade na carteira de cooperativas e de bancos (eixo `dim_segmento[grupo_comparacao]`, filtrado em Cooperativa e Banco; legenda modalidade; valor Carteira Ativa).
+- Barras 100% empilhadas: peso de cada modalidade na carteira de cooperativas e de bancos (eixo `dim_segmento[grupo_comparacao]`, filtrado em Cooperativa e Banco; legenda modalidade; valor Peso na carteira %, com rótulos de dados ligados).
 - 3 cartões: Inadimplência Cooperativas %, Cooperativas com mix dos bancos % e Bancos nas mesmas modalidades % (em out/2026: 5,55%, 4,60% e 4,98%, os números da consulta 14).
 - Uma caixa de texto de 2 linhas explicando o efeito mix.
 
